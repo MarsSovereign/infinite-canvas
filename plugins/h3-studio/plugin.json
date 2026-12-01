@@ -1,0 +1,5 @@
+{
+  "name": "MiniMax-H3 Studio",
+  "description": "调用自建的 MiniMax-H3 Studio，在本地 GPU 上生成视频、图片和配音。",
+  "author": "MarsSovereign"
+}
