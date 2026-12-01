@@ -10,6 +10,8 @@
 | [panorama](./panorama/) | 3D 全景图节点 |
 | [director-desk](./director-desk/GUIDE.md) | 三维摆位、机位取景、环绕镜头布局与分镜回传 |
 | [webdav-sync](./webdav-sync/GUIDE.md) | WebDAV 连接与工作区数据同步 |
+| [h3-studio](./h3-studio/GUIDE.md) | MiniMax-H3 Studio 视频、图片、配音调用方式 |
+| [film](./film/GUIDE.md) | 短片分镜：角色/场景卡、镜头、时间线，Agent 导入与读回分镜 |
 
 开发单个工作台插件可运行其目录的 `pnpm dev`。在仓库根目录运行 `pnpm build:node-plugins` 可以一起构建多格式渲染器和全景两个节点插件。[手动打包工作流](../.github/workflows/publish-plugins.yml) 分别提供各个正式 npm 包和最小插件模板。
 
