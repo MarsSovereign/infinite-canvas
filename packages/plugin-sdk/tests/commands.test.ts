@@ -103,6 +103,8 @@ test("工作区模型契约无需画布，单对象调用保留本次取消与�
     assert.deepEqual(await handle.generateText({ prompt: "问题", signal: invocation.signal, onDelta: (text) => { deltas.push(text); } }), { text: "问题" });
     assert.equal(receivedSignal, invocation.signal);
     assert.deepEqual(deltas, ["增量"]);
+    assert.equal(models.methods.submitVideo.input.safeParse({ prompt: "镜头", references: ["a", "b"], mode: "reference" }).success, true);
+    assert.equal(models.methods.generateVideo.input.safeParse({ prompt: "镜头", mode: "omni" }).success, false);
     assert.equal(models.methods.generateText.input.safeParse("旧多参数调用").success, false);
     assert.equal(models.methods.generateText.input.safeParse({ prompt: "问题", signal: {} }).success, false);
 });

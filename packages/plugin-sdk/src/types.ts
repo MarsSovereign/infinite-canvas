@@ -99,6 +99,8 @@ export type GenerateImageResult = {
 export type GenerateVideoInput = ModelGenerationInput & {
     size?: string;
     seconds?: string;
+    /** 覆盖宿主的视频模式：frames 把参考图当首尾帧，reference 把参考图当主体参考；缺省沿用宿主设置。 */
+    mode?: "frames" | "reference";
 };
 
 export type GenerateVideoResult = {

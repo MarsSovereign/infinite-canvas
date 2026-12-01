@@ -322,7 +322,7 @@ export const signMenu: PluginMenu = {
 | --- | --- |
 | `generateText({ prompt, system?, model?, onDelta? })` | 返回 `{ text }` |
 | `generateImage({ prompt, references?, count?, size?, model? })` | 返回 `{ images }` |
-| `generateVideo(...)` / `submitVideo(...)` | 生成视频，或只提交任务 |
+| `generateVideo({ prompt, references?, seconds?, size?, mode?, model? })` / `submitVideo(...)` | 生成视频，或只提交任务；`mode` 为 `frames`（参考图当首尾帧）或 `reference`（参考图当主体参考），缺省沿用宿主设置 |
 | `listModels({ capability? })` | 可选模型列表 |
 | `defaultModel({ capability })` | 默认模型 ID |
 

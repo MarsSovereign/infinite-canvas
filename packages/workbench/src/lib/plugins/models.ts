@@ -29,6 +29,7 @@ function videoConfig(input: GenerateVideoInput) {
     return modelConfig("video", input.model, {
         ...(input.size === undefined ? {} : { size: input.size }),
         ...(input.seconds === undefined ? {} : { videoSeconds: input.seconds }),
+        ...(input.mode === undefined ? {} : { videoMode: input.mode }),
     });
 }
 

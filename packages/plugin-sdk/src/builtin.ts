@@ -165,7 +165,7 @@ export const canvasInsertAsset = defineCommand({
 
 const signal = z.custom<AbortSignal>((value) => value instanceof AbortSignal).optional();
 const generationInput = { prompt: z.string(), model: z.string().optional(), signal };
-const videoInput = z.object({ ...generationInput, references: z.array(z.string()).optional(), size: z.string().optional(), seconds: z.string().optional() }).strict();
+const videoInput = z.object({ ...generationInput, references: z.array(z.string()).optional(), size: z.string().optional(), seconds: z.string().optional(), mode: z.enum(["frames", "reference"]).optional() }).strict();
 const videoResult = z.object({ storageKey: z.string().optional(), url: z.string().optional(), mimeType: z.string(), width: z.number().optional(), height: z.number().optional(), durationMs: z.number().optional() }).refine((value) => Boolean(value.storageKey || value.url));
 const taskHandle = z.object({ token: z.string().uuid(), workId: z.string().min(1).optional() }).strict();
 
