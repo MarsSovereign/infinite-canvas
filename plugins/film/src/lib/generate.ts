@@ -21,7 +21,12 @@ export async function generateShot(ctx: CanvasNodeContext) {
         if (missing) throw new Error(`参考「${missing.node.title}」还没有定稿图`);
         await ctx.updateMetadata({ shotStatus: "generating", errorDetails: "", pendingTask: null });
         const references = await Promise.all(refs.map(async ({ image }) => blobToDataUrl(await ctx.images.read(str(image!.metadata?.storageKey) || undefined, str(image!.metadata?.content) || undefined, signal))));
-        const submitted = await ctx.models.submitVideo({ prompt, references, seconds: String(num(shot.metadata?.duration, 5)), mode: references.length ? "reference" : "frames" });
+        const input = { prompt, references, seconds: String(num(shot.metadata?.duration, 5)) };
+        // 指定模式需要宿主支持 mode；旧宿主在提交前就拒绝该字段，这时按宿主的视频模式设置再提交一次。
+        const submitted = await ctx.models.submitVideo({ ...input, mode: references.length ? "reference" : "frames" }).catch((error: unknown) => {
+            if ((error as { code?: string } | null)?.code !== "PLUGIN_CONTRACT_MISMATCH") throw error;
+            return ctx.models.submitVideo(input);
+        });
         if (submitted.kind === "completed") await addTake(ctx, submitted.result);
         else await ctx.updateMetadata({ pendingTask: submitted.handle });
     } catch (error) {
